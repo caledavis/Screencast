@@ -143,6 +143,9 @@ enum PopupDetector {
         /// The popup that's open: its box, the picture once it had opened, and the base under it.
         private var open: (box: Box, t: Double, look: Frame, under: Frame)?
 
+        // Explicit: with private stored properties, Swift 6.3 makes the memberwise init private.
+        init(inputs: [Double]) { self.inputs = inputs }
+
         mutating func add(_ f: Frame, at t: Double) {
             defer { previous = f }
             guard let prev = previous else { base = f; return }
