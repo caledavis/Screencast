@@ -55,3 +55,7 @@ Requires macOS 15.4+ on Apple Silicon and the Xcode Command Line Tools.
 
 - **Screen & System Audio Recording:** required to capture.
 - **Accessibility:** only needed to resize other apps' windows and for keyboard capture (shortcuts, typing position).
+
+## Licence
+
+Screencast is free and released under the [European Union Public Licence v1.2](LICENSE) (EUPL). This means that everyone is free to use Screencast, reproduce it, change it, and make their changes available to others (among other things). Importantly, if Screencast or a derivative of it is distributed, it must also be done under the EUPL licence and the source code must be made freely available.
