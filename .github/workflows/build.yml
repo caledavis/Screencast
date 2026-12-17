@@ -1,0 +1,29 @@
+name: Build
+
+# Run from the terminal with Scripts/cloud-build.sh (or: gh workflow run build.yml)
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Build Screencast.app
+        run: ./build.sh
+
+      - name: Zip app
+        # ditto keeps the bundle structure and code signature intact
+        run: ditto -c -k --keepParent build/Screencast.app build/Screencast.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Screencast
+          path: build/Screencast.zip
+          retention-days: 30
